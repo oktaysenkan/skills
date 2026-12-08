@@ -1,7 +1,7 @@
 interface:
-  display_name: UI Iterations
+  display_name: UI Iteration
   short_description: Turn one UI component into a page of captioned design iterations
-  default_prompt: Use $ui-iterations to make 10 design iterations of this component, each
+  default_prompt: Use $ui-iteration to make 10 design iterations of this component, each
     captioned with the Refactoring UI idea behind it.
 policy:
   products:

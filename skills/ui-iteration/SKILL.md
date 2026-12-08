@@ -1,9 +1,9 @@
 ---
-name: ui-iterations
+name: ui-iteration
 description: Turn one UI component (a screenshot, code or a description) into a single HTML page that shows the original next to design iterations, each captioned with the Refactoring UI principle behind it. Use when asked for iterations, variations, alternatives or redesigns of a component, card, sheet, form or screen.
 ---
 
-# UI iterations
+# UI iteration
 
 Produce one self-contained HTML page: the original component on top, then N redesigns below it (default 10). Each redesign changes one idea and says which idea in its caption, so the page reads as a set of design decisions rather than a mood board.
 

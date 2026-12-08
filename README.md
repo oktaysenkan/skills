@@ -2,11 +2,11 @@
 
 Agent skills for designing and refining UI. They work with any agent that reads `SKILL.md` files, including Claude Code, Codex and opencode.
 
-## ui-iterations
+## ui-iteration
 
 Give it one component, as a screenshot, code or a description, and it returns a single HTML page: the original on top and ten redesigns below it. Each redesign changes one thing and is captioned with the idea behind it, taken from *Refactoring UI*, so you can see why it might be better and pick by principle rather than by taste.
 
-[Open the full example](skills/ui-iterations/examples/order-shipped.html)
+[Open the full example](skills/ui-iteration/examples/order-shipped.html)
 
 What you get:
 
@@ -20,7 +20,7 @@ What you get:
 ### Usage
 
 ```text
-/ui-iterations
+/ui-iteration
 [screenshot of the component]
 Must fit our design system.
 ```
@@ -36,14 +36,14 @@ Other prompts that trigger it:
 With the [skills CLI](https://github.com/vercel-labs/skills):
 
 ```sh
-npx skills add oktaysenkan/ui-iteration
+npx skills add oktaysenkan/skills
 ```
 
 In Claude Code, as a plugin:
 
 ```text
-/plugin marketplace add oktaysenkan/ui-iteration
-/plugin install ui-iteration@oktaysenkan
+/plugin marketplace add oktaysenkan/skills
+/plugin install skills@oktaysenkan
 ```
 
 In opencode, the repo's `opencode.json` already points at `./skills`.
@@ -53,7 +53,7 @@ From a local checkout, run `npx skills add .` in the repo root.
 ## Repository layout
 
 ```text
-skills/ui-iterations/
+skills/ui-iteration/
 ├── SKILL.md                      what the agent follows
 ├── references/principles.md      the Refactoring UI ideas, as prompts for variants
 ├── references/placeholder-images.md   CSS "photos" so pages never hotlink images
@@ -63,7 +63,7 @@ skills/ui-iterations/
 
 ## Credit
 
-`ui-iterations` draws on [*Refactoring UI*](https://www.refactoringui.com) by Adam Wathan and Steve Schoger. The principles catalog paraphrases the book as prompts for variants; it is not a substitute for reading it.
+`ui-iteration` draws on [*Refactoring UI*](https://www.refactoringui.com) by Adam Wathan and Steve Schoger. The principles catalog paraphrases the book as prompts for variants; it is not a substitute for reading it.
 
 ## License
 
