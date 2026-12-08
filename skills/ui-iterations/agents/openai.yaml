@@ -1,0 +1,12 @@
+interface:
+  display_name: UI Iterations
+  short_description: Turn one UI component into a page of captioned design iterations
+  default_prompt: Use $ui-iterations to make 10 design iterations of this component, each
+    captioned with the Refactoring UI idea behind it.
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

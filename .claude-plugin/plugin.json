@@ -1,0 +1,10 @@
+{
+  "name": "skills",
+  "description": "Agent skills for designing and refining UI.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Oktay Şenkan"
+  },
+  "repository": "https://github.com/oktaysenkan/skills",
+  "license": "MIT"
+}

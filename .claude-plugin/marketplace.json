@@ -1,0 +1,13 @@
+{
+  "name": "oktaysenkan",
+  "owner": {
+    "name": "Oktay Şenkan"
+  },
+  "plugins": [
+    {
+      "name": "skills",
+      "source": "./",
+      "description": "Agent skills for designing and refining UI."
+    }
+  ]
+}

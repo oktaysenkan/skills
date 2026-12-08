@@ -1,0 +1,463 @@
+<title>Order Shipped Card</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: specimen sheet. The original sits alone on top; each iteration below it gets its own stage and a caption naming the idea behind it. */
+:root {
+  --page: #ffffff;
+  --stage: #f7f7f9;
+  --card: #f3f3f5;
+  --surface: #ffffff;
+  --inset: #f5f5f7;
+  --ink: #111116;
+  --ink-2: #5d5d69;
+  --ink-3: #8f8f9b;
+  --line: #e6e6eb;
+  --green: #15885a;
+  --green-soft: #e3f4ea;
+  --green-ink: #0d5c3c;
+  --btn: #111116;
+  --btn-ink: #ffffff;
+  --shadow: 0 1px 2px rgba(17,17,22,.06), 0 8px 24px -6px rgba(17,17,22,.12);
+  --font: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --page: #0e0e11; --stage: #141418; --card: #1d1d22; --surface: #1b1b20; --inset: #222228;
+    --ink: #f1f1f4; --ink-2: #a6a6b2; --ink-3: #74747f; --line: #2a2a31;
+    --green: #3fcf8e; --green-soft: #10301f; --green-ink: #9ee8c2;
+    --btn: #f1f1f4; --btn-ink: #111116;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 28px -8px rgba(0,0,0,.6);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --page: #0e0e11; --stage: #141418; --card: #1d1d22; --surface: #1b1b20; --inset: #222228;
+  --ink: #f1f1f4; --ink-2: #a6a6b2; --ink-3: #74747f; --line: #2a2a31;
+  --green: #3fcf8e; --green-soft: #10301f; --green-ink: #9ee8c2;
+  --btn: #f1f1f4; --btn-ink: #111116;
+  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 28px -8px rgba(0,0,0,.6);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body { background: var(--page); color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 56px 80px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header.intro { display: grid; gap: 12px; max-width: 640px; margin-bottom: 40px; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+h1 { font-size: clamp(28px, 4vw, 38px); line-height: 1.1; letter-spacing: -.025em; font-weight: 700; margin: 0; text-wrap: balance; }
+.lede { color: var(--ink-2); margin: 0; max-width: 60ch; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 500px), 1fr)); gap: 28px 24px; }
+.original-row { margin-bottom: 28px; }
+figure { margin: 0; display: grid; gap: 14px; min-width: 0; }
+.stage { background: var(--stage); border: 1px solid var(--line); border-radius: 16px; min-height: 340px; display: grid; place-items: center; padding: 40px 24px; }
+figcaption { display: grid; gap: 4px; padding-inline: 4px; }
+.cap-top { display: flex; align-items: baseline; gap: 10px; }
+.tag { font-family: var(--mono); font-size: 12px; color: var(--ink-3); }
+figcaption h2 { font-size: 16px; font-weight: 600; margin: 0; letter-spacing: -.01em; }
+.principle { font-size: 13px; color: var(--ink); font-weight: 500; margin: 0; }
+.principle em { font-style: normal; color: var(--ink-3); font-weight: 400; }
+.note { font-size: 13.5px; color: var(--ink-2); margin: 0; max-width: 62ch; }
+
+/* ---------- shared component parts ---------- */
+.i { width: 1em; height: 1em; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.card { width: 100%; max-width: 360px; background: var(--card); border-radius: 20px; padding: 20px 22px; }
+.card.raised { background: var(--surface); box-shadow: var(--shadow); }
+.card h3 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
+.sub { margin: 2px 0 0; font-size: 13px; color: var(--ink-2); }
+.meta { font-size: 13px; color: var(--ink-2); }
+.mono { font-family: var(--mono); font-size: 12.5px; letter-spacing: .01em; }
+.dot { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--green-soft); color: var(--green); font-size: 17px; flex: none; }
+.link { display: inline-flex; align-items: center; gap: 4px; font-size: 13.5px; font-weight: 500; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 1px; }
+.link .i { font-size: 13px; }
+.btn { appearance: none; border: 0; border-radius: 10px; padding: 10px 16px; background: var(--btn); color: var(--btn-ink); font: 600 14px/1 var(--font); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+
+/* ---------- placeholder photos ---------- */
+.ph { position: relative; overflow: hidden; isolation: isolate; background: #999; }
+.ph::before { content: ""; position: absolute; inset: -18%; background: var(--img); filter: blur(var(--b, 3px)) saturate(1.05); z-index: -1; }
+.img-mug { --img:
+  radial-gradient(20% 27% at 46% 55%, #2f7d78 0 96%, transparent 100%),
+  radial-gradient(9% 12% at 64% 53%, transparent 0 48%, #2f7d78 52% 94%, transparent 100%),
+  radial-gradient(40% 10% at 48% 82%, rgba(0,0,0,.22), transparent 70%),
+  linear-gradient(180deg, #efe9e1, #dcd2c4); }
+.img-shoe { --img:
+  radial-gradient(14% 13% at 38% 50%, #f6f6f4 0 95%, transparent 100%),
+  radial-gradient(34% 13% at 52% 60%, #f6f6f4 0 96%, transparent 100%),
+  radial-gradient(36% 6% at 52% 70%, #ff7a3d 0 96%, transparent 100%),
+  radial-gradient(50% 12% at 52% 82%, rgba(0,0,0,.22), transparent 70%),
+  linear-gradient(160deg, #c9d6e3, #97aabf); }
+.img-plant { --img:
+  radial-gradient(14% 12% at 40% 32%, #4f9a4a 0 95%, transparent 100%),
+  radial-gradient(14% 12% at 61% 28%, #62b15a 0 95%, transparent 100%),
+  radial-gradient(13% 11% at 51% 44%, #3d873b 0 95%, transparent 100%),
+  radial-gradient(19% 20% at 50% 72%, #cfc6b8 0 95%, transparent 100%),
+  linear-gradient(180deg, #f4efe6, #e3d8c7); }
+.thumb { width: 44px; height: 44px; border-radius: 10px; flex: none; }
+.pill { position: absolute; left: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; background: rgba(12,12,16,.62); color: #fff; font-size: 12.5px; font-weight: 600; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); white-space: nowrap; }
+
+/* ---------- V00 original ---------- */
+.v0 { background: var(--card); border-radius: 16px; padding: 20px 22px; width: 100%; max-width: 360px; display: grid; gap: 6px; font-size: 15px; }
+.v0 h3 { margin: 0 0 6px; font-size: 18px; font-weight: 600; }
+.v0 p { margin: 0; }
+.v0 a { color: #2563eb; margin-top: 8px; }
+
+/* ---------- V01 ---------- */
+.v1 { display: grid; grid-template-columns: 34px 1fr; gap: 14px; }
+.v1 .body { display: grid; gap: 2px; min-width: 0; }
+.v1 .date { font-size: 14.5px; margin-top: 2px; }
+.v1 .meta { margin-top: 8px; }
+.v1 .link { margin-top: 14px; justify-self: start; }
+
+/* ---------- V02 ---------- */
+.v2 .eyebrow-s { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; letter-spacing: .07em; text-transform: uppercase; font-weight: 600; color: var(--green); }
+.v2 .big { font-size: 26px; font-weight: 700; letter-spacing: -.02em; line-height: 1.15; margin: 8px 0 2px; }
+.v2 .track { margin-top: 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--surface); border-radius: 12px; padding: 10px 10px 10px 14px; }
+.v2 .track .mono { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.copy { appearance: none; border: 0; background: var(--inset); color: var(--ink); border-radius: 8px; padding: 6px 10px; font: 500 12.5px/1 var(--font); cursor: pointer; display: inline-flex; gap: 5px; align-items: center; flex: none; }
+
+/* ---------- V03 ---------- */
+.v3 .thumbs { display: flex; gap: 8px; margin: 16px 0 10px; }
+.v3 .thumb { width: 56px; height: 56px; border-radius: 12px; }
+.v3 .names { font-size: 13px; color: var(--ink-2); }
+.v3 .foot { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; }
+
+/* ---------- V04 ---------- */
+.v4 { padding: 0; overflow: hidden; }
+.v4 .cover { height: 150px; --b: 2px; }
+.v4 .body { padding: 16px 20px 20px; display: grid; gap: 14px; }
+.v4 .btn { width: 100%; }
+
+/* ---------- V05 ---------- */
+.v5 .head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.v5 .when { font-size: 13px; color: var(--ink-2); white-space: nowrap; }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 18px 0 8px; }
+.steps span { height: 6px; border-radius: 3px; background: var(--line); }
+.steps span.done { background: var(--green); }
+.step-labels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; font-size: 11.5px; color: var(--ink-3); }
+.step-labels .now { color: var(--ink); font-weight: 600; }
+.v5 .meta { margin-top: 16px; }
+
+/* ---------- V06 ---------- */
+.v6 { padding: 12px 14px; display: flex; align-items: center; gap: 12px; border-radius: 16px; }
+.stack { display: flex; flex: none; }
+.stack .ph { width: 32px; height: 32px; border-radius: 50%; box-shadow: 0 0 0 2px var(--card); }
+.stack .ph + .ph { margin-left: -10px; }
+.v6 .txt { flex: 1; min-width: 0; }
+.v6 .t1 { font-size: 14px; font-weight: 600; }
+.v6 .t2 { font-size: 12.5px; color: var(--ink-2); }
+.v6 .chev { color: var(--ink-3); font-size: 16px; }
+
+/* ---------- V07 ---------- */
+.v7 { padding: 0; overflow: hidden; }
+.v7 .band { background: var(--green-soft); padding: 16px 20px; display: flex; align-items: center; gap: 12px; }
+.v7 .truck { width: 38px; height: 38px; border-radius: 10px; background: var(--green); color: #fff; display: grid; place-items: center; font-size: 19px; flex: none; }
+.v7 .band h3 { color: var(--green-ink); }
+.v7 .band p { margin: 1px 0 0; font-size: 13px; color: var(--green-ink); opacity: .85; }
+.v7 .body { padding: 14px 20px 18px; display: grid; gap: 4px; }
+.v7 .link { margin-top: 10px; justify-self: start; }
+
+/* ---------- V08 ---------- */
+.v8 { padding: 0; overflow: hidden; }
+.v8 .top { padding: 18px 20px 16px; }
+.v8 .items { background: var(--inset); padding: 8px 20px; display: grid; }
+.v8 .item { display: flex; align-items: center; gap: 12px; padding: 8px 0; font-size: 14px; }
+.v8 .item .q { margin-left: auto; color: var(--ink-3); font-size: 13px; font-variant-numeric: tabular-nums; }
+.v8 .bottom { padding: 14px 20px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+
+/* ---------- V09 ---------- */
+.v9 { padding: 18px 16px 10px; }
+.v9 .screen-h { font-size: 20px; font-weight: 700; letter-spacing: -.02em; padding: 0 6px 12px; }
+.v9 .active { background: var(--surface); box-shadow: var(--shadow); border-radius: 14px; padding: 14px; display: grid; gap: 10px; }
+.v9 .row { display: flex; align-items: center; gap: 12px; }
+.v9 .row .txt { flex: 1; min-width: 0; }
+.v9 .mini { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; }
+.v9 .mini span { height: 4px; border-radius: 2px; background: var(--line); }
+.v9 .mini span.done { background: var(--green); }
+.v9 .past { display: grid; padding: 6px 6px 0; }
+.v9 .past .row { padding: 10px 0; border-top: 1px solid var(--line); }
+.v9 .past .row:first-child { border-top: 0; }
+.v9 .past .thumb { width: 36px; height: 36px; border-radius: 8px; opacity: .85; }
+.v9 .t1 { font-size: 14px; font-weight: 600; }
+.v9 .t2 { font-size: 12.5px; color: var(--ink-2); }
+
+/* ---------- V10 ---------- */
+.v10 .big { font-size: 17px; font-weight: 600; margin: 0; }
+.v10 .actions { display: grid; gap: 8px; margin-top: 18px; }
+.v10 .row2 { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 4px; }
+.v10 .row2 .btn { flex: 1; }
+.v10 .help { font-size: 13px; color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--line); white-space: nowrap; }
+
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 480px) { .stage { padding: 28px 14px; min-height: 0; } .wrap { padding-block: 32px 56px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6.5h11v9H3z"/><path d="M14 9.5h3.5l3 3v3H14"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol>
+</svg>
+
+<main class="wrap">
+  <header class="intro">
+    <span class="eyebrow">Refactoring UI · 10 iterations</span>
+    <h1>Order shipped card</h1>
+    <p class="lede">The same shipping update in ten treatments, each captioned with the idea behind it. Product photos are CSS placeholders. The store, items and tracking number are made up.</p>
+  </header>
+
+  <div class="grid original-row">
+    <figure>
+      <div class="stage">
+        <div class="v0">
+          <h3>Your order has shipped</h3>
+          <p>Arriving Thursday, Dec 4</p>
+          <p>3 items · Order #48213</p>
+          <p>Tracking number: 1Z 999 AA1 0123 4567 84</p>
+          <a href="#" onclick="return false">Track package</a>
+        </div>
+      </div>
+      <figcaption>
+        <div class="cap-top"><span class="tag">V00</span><h2>Original</h2></div>
+        <p class="note">Every line has the same size and color, so the one thing people want to know, when it arrives, reads like the tracking number.</p>
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="grid">
+
+    <figure>
+      <div class="stage">
+        <div class="card v1">
+          <span class="dot"><svg class="i"><use href="#i-truck"/></svg></span>
+          <div class="body">
+            <h3>Your order has shipped</h3>
+            <div class="date">Arriving Thursday, Dec 4</div>
+            <div class="meta">3 items · Order #48213</div>
+            <div class="meta mono">1Z 999 AA1 0123 4567 84</div>
+            <a class="link" href="#" onclick="return false">Track package <svg class="i"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <figcaption>
+        <div class="cap-top"><span class="tag">V01</span><h2>Quiet metadata</h2></div>
+        <p class="principle">Emphasize by de-emphasizing</p>
+        <p class="note">Order number and tracking drop to grey, so the title and date stand out without getting bigger. A small truck icon on a soft tint says "shipping" before any text is read.</p>
+      </figcaption>
+    </figure>
+
+    <figure>
+      <div class="stage">
+        <div class="card v2">
+          <span class="eyebrow-s"><svg class="i"><use href="#i-check"/></svg>Shipped</span>
+          <div class="big">Thursday, Dec 4</div>
+          <div class="meta">Arriving in 2 days · 3 items</div>
+          <div class="track">
+            <span class="mono">1Z 999 AA1 0123 4567 84</span>
+            <button class="copy" type="button" id="v2-copy"><svg class="i"><use href="#i-copy"/></svg><span>Copy</span></button>
+          </div>
+        </div>
+      </div>
+      <figcaption>
+        <div class="cap-top"><span class="tag">V02</span><h2>Date leads</h2></div>
+        <p class="principle">Labels are a last resort <em>· Separate visual hierarchy from document hierarchy</em></p>
+        <p class="note">The heading shrinks to a small "Shipped" label and the date takes the large type. "Tracking number:" is gone; the monospace format and a Copy button already say what it is.</p>
+      </figcaption>
+    </figure>
+
+    <figure>
+      <div class="stage">
+        <div class="card v3">
+          <h3>Your order has shipped</h3>
+          <p class="sub">Arriving Thursday, Dec 4</p>
+          <div class="thumbs">
+            <div class="ph thumb img-mug"></div>
+            <div class="ph thumb img-shoe"></div>
+            <div class="ph thumb img-plant"></div>
+          </div>
+          <div class="names">Stoneware mug, trail runners, pilea in pot</div>
+          <div class="foot">
+            <span class="meta">Order #48213</span>
+            <a class="link" href="#" onclick="return false">Track <svg class="i"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <figcaption>
+        <div class="cap-top"><span class="tag">V03</span><h2>Item thumbnails</h2></div>
+        <p class="principle">Supercharge the defaults</p>
+        <p class="note">"3 items" becomes three pictures. People recognize their own order faster from images than from a count.</p>
+      </figcaption>
+    </figure>
+
+    <figure>
+      <div class="stage">
+        <div class="card raised v4">
+          <div class="ph cover img-shoe"><span class="pill"><svg class="i"><use href="#i-cal"/></svg>Arrives Thu, Dec 4</span></div>
+          <div class="body">
+            <div>
+              <h3>Trail runners and 2 more</h3>
+              <p class="sub">Shipped today from Rotterdam</p>
+            </div>
+            <button class="btn" type="button">Track package</button>
+          </div>
+        </div>
+      </div>
+      <figcaption>
+        <div class="cap-top"><span class="tag">V04</span><h2>Cover photo</h2></div>
+        <p class="principle">Text needs consistent contrast</p>
+        <p class="note">The main item fills the top. The date sits on a dark translucent pill so it stays readable over any photo. The shipping city is example copy.</p>
+      </figcaption>
+    </figure>
+
+    <figure>
+      <div class="stage">
+        <div class="card v5">
+          <div class="head"><h3>Shipped</h3><span class="when">Thu, Dec 4</span></div>
+          <div class="steps" aria-hidden="true"><span class="done"></span><span class="done"></span><span></span><span></span></div>
+          <div class="step-labels"><span>Ordered</span><span class="now">Shipped</span><span>On the way</span><span>Delivered</span></div>
+          <div class="meta">3 items · Order #48213</div>
+        </div>
+      </div>
+      <figcaption>
+        <div class="cap-top"><span class="tag">V05</span><h2>Progress track</h2></div>
+        <p class="principle">Balance weight and contrast</p>
+        <p class="note">A four-step bar shows where the order is. Finished steps are solid and future steps light, and only the current label is dark.</p>
+      </figcaption>
+    </figure>
+
+    <figure>
+      <div class="stage">
+        <div class="card v6">
+          <div class="stack">
+            <div class="ph img-mug"></div>
+            <div class="ph img-shoe"></div>
+            <div class="ph img-plant"></div>
+          </div>
+          <div class="txt">
+            <div class="t1">Arriving Thu, Dec 4</div>
+            <div class="t2">3 items shipped</div>
+          </div>
+          <svg class="i chev"><use href="#i-chev-r"/></svg>
+        </div>
+      </div>
+      <figcaption>
+        <div class="cap-top"><span class="tag">V06</span><h2>One-line row</h2></div>
+        <p class="principle">Everything has an intended size</p>
+        <p class="note">For a home screen or notification list, the card shrinks to a tappable row with overlapping item photos. Details move to the next screen.</p>
+      </figcaption>
+    </figure>
+
+    <figure>
+      <div class="stage">
+        <div class="card raised v7">
+          <div class="band">
+            <span class="truck"><svg class="i"><use href="#i-truck"/></svg></span>
+            <div><h3>On its way</h3><p>Arriving Thursday, Dec 4</p></div>
+          </div>
+          <div class="body">
+            <div class="meta">3 items · Order #48213</div>
+            <div class="meta mono">1Z 999 AA1 0123 4567 84</div>
+            <a class="link" href="#" onclick="return false">Track package <svg class="i"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <figcaption>
+        <div class="cap-top"><span class="tag">V07</span><h2>Tinted header</h2></div>
+        <p class="principle">Decorate your backgrounds <em>· Don't use grey text on colored backgrounds</em></p>
+        <p class="note">Good news gets a green band. The date in the band uses the band's own deep green instead of grey, so it does not look washed out.</p>
+      </figcaption>
+    </figure>
+
+    <figure>
+      <div class="stage">
+        <div class="card raised v8">
+          <div class="top">
+            <h3>Your order has shipped</h3>
+            <p class="sub">Arriving Thursday, Dec 4</p>
+          </div>
+          <div class="items">
+            <div class="item"><div class="ph thumb img-mug"></div>Stoneware mug<span class="q">×2</span></div>
+            <div class="item"><div class="ph thumb img-shoe"></div>Trail runners<span class="q">×1</span></div>
+            <div class="item"><div class="ph thumb img-plant"></div>Pilea in pot<span class="q">×1</span></div>
+          </div>
+          <div class="bottom">
+            <span class="meta">Order #48213</span>
+            <a class="link" href="#" onclick="return false">Track package <svg class="i"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <figcaption>
+        <div class="cap-top"><span class="tag">V08</span><h2>Receipt sections</h2></div>
+        <p class="principle">Use fewer borders <em>· Use shadows to convey elevation</em></p>
+        <p class="note">A white surface with a shadow lifts the card. The item list sits in a recessed grey band instead of between divider lines.</p>
+      </figcaption>
+    </figure>
+
+    <figure>
+      <div class="stage">
+        <div class="card v9">
+          <div class="screen-h">Orders</div>
+          <div class="active">
+            <div class="row">
+              <div class="ph thumb img-shoe"></div>
+              <div class="txt"><div class="t1">Arriving Thu, Dec 4</div><div class="t2">Trail runners and 2 more</div></div>
+            </div>
+            <div class="mini" aria-hidden="true"><span class="done"></span><span class="done"></span><span></span><span></span></div>
+          </div>
+          <div class="past">
+            <div class="row"><div class="ph thumb img-plant"></div><div class="txt"><div class="t1">Delivered Nov 18</div><div class="t2">Terracotta planter</div></div></div>
+            <div class="row"><div class="ph thumb img-mug"></div><div class="txt"><div class="t1">Delivered Oct 30</div><div class="t2">Espresso cups, set of 4</div></div></div>
+          </div>
+        </div>
+      </div>
+      <figcaption>
+        <div class="cap-top"><span class="tag">V09</span><h2>In the orders list</h2></div>
+        <p class="principle">Start with a feature, not a layout</p>
+        <p class="note">The card shown where people check it: on top of their order history, raised above past orders with a small progress line. The past orders are example rows.</p>
+      </figcaption>
+    </figure>
+
+    <figure>
+      <div class="stage">
+        <div class="card v10">
+          <p class="big">Your order has shipped</p>
+          <p class="sub">Arriving Thursday, Dec 4 · 3 items</p>
+          <div class="actions">
+            <button class="btn" type="button">Track package</button>
+            <div class="row2">
+              <button class="btn ghost" type="button">View order</button>
+              <a class="help" href="#" onclick="return false">Report a problem</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption>
+        <div class="cap-top"><span class="tag">V10</span><h2>Action hierarchy</h2></div>
+        <p class="principle">Semantics are secondary</p>
+        <p class="note">Three actions, three weights: a solid primary, an outlined secondary, and a text link for the rare case. "Report a problem" is example copy.</p>
+      </figcaption>
+    </figure>
+
+  </div>
+</main>
+
+<script>
+  (function () {
+    var btn = document.getElementById('v2-copy');
+    var label = btn.querySelector('span');
+    btn.addEventListener('click', function () {
+      var done = function () { label.textContent = 'Copied'; setTimeout(function () { label.textContent = 'Copy'; }, 1400); };
+      var fallback = function () {
+        var r = document.createRange(); r.selectNodeContents(btn.previousElementSibling);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      };
+      try { navigator.clipboard.writeText('1Z999AA10123456784').then(done, fallback); } catch (e) { fallback(); }
+    });
+  })();
+</script>
