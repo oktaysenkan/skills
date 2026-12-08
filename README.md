@@ -36,14 +36,14 @@ Other prompts that trigger it:
 With the [skills CLI](https://github.com/vercel-labs/skills):
 
 ```sh
-npx skills add oktaysenkan/skills
+npx skills add oktaysenkan/ui-iteration
 ```
 
 In Claude Code, as a plugin:
 
 ```text
-/plugin marketplace add oktaysenkan/skills
-/plugin install skills@oktaysenkan
+/plugin marketplace add oktaysenkan/ui-iteration
+/plugin install ui-iteration@oktaysenkan
 ```
 
 In opencode, the repo's `opencode.json` already points at `./skills`.

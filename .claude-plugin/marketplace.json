@@ -5,7 +5,7 @@
   },
   "plugins": [
     {
-      "name": "skills",
+      "name": "ui-iteration",
       "source": "./",
       "description": "Agent skills for designing and refining UI."
     }
